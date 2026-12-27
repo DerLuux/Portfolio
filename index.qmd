@@ -1,0 +1,24 @@
+---
+title: "Lasse Wienroeder"
+subtitle: "GIS- und Geodatenprojekte mit QGIS und R"
+toc: false
+listing:
+  id: auswahl
+  contents: "projekte/*.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  max-items: 2
+  fields: [image, title, description, categories]
+  sort-ui: false
+  filter-ui: false
+---
+
+Hier zeige ich Projekte aus Geodatenanalyse, Fernerkundung und Kartografie.
+
+## Ausgewählte Projekte
+
+::: {#auswahl}
+:::
+
+[Alle Projekte ansehen](projekte.qmd)

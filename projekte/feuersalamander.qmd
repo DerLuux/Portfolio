@@ -1,0 +1,30 @@
+---
+title: "Verbreitungsmodell für den Feuersalamander"
+description: "Wo in Europa das Klima zu Salamandra salamandra passt, modelliert mit MaxEnt."
+date: 2026-12-06
+categories: [Artverbreitung, MaxEnt, R]
+image: ../bilder/feuersalamander.svg
+image-alt: "Schematisches Raster mit unterschiedlicher Eignung"
+---
+
+::: {.callout-note title="In Arbeit"}
+Ergebnisse folgen.
+:::
+
+## Worum es geht
+
+Das Modell schätzt, welche Regionen Europas klimatisch für den Feuersalamander (*Salamandra salamandra*) geeignet sind.
+
+## Daten
+
+- **Fundpunkte:** GBIF
+- **Klima:** bioklimatische Variablen von WorldClim
+
+## Vorgehen
+
+1. Klimavariablen mit dem Varianzinflationsfaktor (VIF) auswählen, damit sie sich nicht zu stark überschneiden
+2. MaxEnt-Modell in R berechnen
+3. Mit räumlich getrennten Teildatensätzen prüfen
+4. Den Einfluss der einzelnen Variablen per Jackknife vergleichen
+
+<!-- Eignungskarte, Modellgüte und GBIF-Download-DOI hier ergänzen. -->

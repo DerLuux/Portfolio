@@ -1,0 +1,38 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - projekte.qmd
+    - "projekte/*.qmd"
+  resources:
+    - "karten/**"
+
+website:
+  title: "Lasse Wienroeder"
+  description: "GIS- und Geodatenprojekte mit QGIS und R"
+  site-url: https://lasse-wienroeder.tech
+  navbar:
+    left:
+      - text: Start
+        href: index.qmd
+      - text: Projekte
+        href: projekte.qmd
+    right:
+      - icon: github
+        href: https://github.com/DerLuux
+        aria-label: GitHub
+
+lang: de
+
+format:
+  html:
+    theme:
+      light: [cosmo, styles.scss]
+      dark: [darkly, styles.scss]
+    toc: true
+
+# R-Code wird nur auf deinem Rechner ausgeführt, nicht auf GitHub.
+# Den dabei erzeugten Ordner _freeze immer mit hochladen.
+execute:
+  freeze: auto

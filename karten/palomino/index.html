@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lage von Palomino</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>html, body, #map { height: 100%; margin: 0; }</style>
+</head>
+<body>
+<div id="map"></div>
+<script>
+const map = L.map("map").setView([11.246, -73.56], 12);
+
+const osm = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+  maxZoom: 19,
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende'
+}).addTo(map);
+
+const topo = L.tileLayer("https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", {
+  maxZoom: 17,
+  attribution: 'Kartendaten: &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende, SRTM | Darstellung: &copy; <a href="https://opentopomap.org">OpenTopoMap</a> (CC-BY-SA)'
+});
+
+const layers = L.control.layers({ "OpenStreetMap": osm, "OpenTopoMap": topo }).addTo(map);
+L.control.scale({ imperial: false }).addTo(map);
+
+// Eigene Daten: in QGIS als GeoJSON (EPSG:4326) exportieren und daten.geojson ersetzen.
+fetch("daten.geojson")
+  .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(data => {
+    const layer = L.geoJSON(data, {
+      style: { color: "#c2410c", weight: 2 },
+      pointToLayer: (f, latlng) => L.circleMarker(latlng, { radius: 8, color: "#c2410c", fillOpacity: 0.7 }),
+      onEachFeature: (f, l) => {
+        if (!f.properties || !f.properties.name) return;
+        const text = document.createElement("span");
+        text.textContent = f.properties.name;
+        l.bindPopup(text);
+      }
+    }).addTo(map);
+    layers.addOverlay(layer, "Untersuchungsgebiet");
+  })
+  .catch(e => console.error("daten.geojson konnte nicht geladen werden:", e));
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+---
+title: "Projekte"
+toc: false
+listing:
+  contents: "projekte/*.qmd"
+  type: grid
+  grid-columns: 2
+  sort: "date desc"
+  categories: true
+  fields: [image, title, description, categories]
+  sort-ui: false
+  filter-ui: false
+---

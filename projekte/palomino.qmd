@@ -1,0 +1,34 @@
+---
+title: "Küstenerosion in Palomino, Kolumbien"
+description: "Wie sich Strand und Mangroven verändern, untersucht mit Landsat-Daten."
+date: 2026-12-27
+categories: [Fernerkundung, Google Earth Engine, R]
+image: ../bilder/palomino.svg
+image-alt: "Schematische Küstenlinie"
+---
+
+::: {.callout-note title="In Arbeit"}
+Ergebnisse folgen.
+:::
+
+## Worum es geht
+
+Palomino liegt an der Karibikküste im Departamento La Guajira. In einer Seminararbeit untersuche ich, wie sich dort der Strand und die dahinterliegenden Mangrovenwälder verändern.
+
+## Das Untersuchungsgebiet
+
+```{=html}
+<iframe class="karte" src="../karten/palomino/index.html" title="Interaktive Karte: Lage von Palomino" loading="lazy"></iframe>
+```
+
+[Karte in voller Größe öffnen](../karten/palomino/index.html){target="_blank"}
+
+## Vorgehen
+
+1. Landsat-Daten in Google Earth Engine auswählen und exportieren
+2. Zwei oder mehr Zeitpunkte miteinander vergleichen
+3. Veränderungen in R auswerten
+
+<!-- Ergebnisse, Karten und Datenquellen hier ergänzen. Bild einfügen:
+![Bildunterschrift](../bilder/dateiname.png)
+-->
