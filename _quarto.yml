@@ -31,6 +31,9 @@ format:
       light: [cosmo, styles.scss]
       dark: [darkly, styles.scss]
     toc: true
+    include-in-header:
+      - text: |
+          <meta name="robots" content="noindex, nofollow">
 
 # R-Code wird nur auf deinem Rechner ausgeführt, nicht auf GitHub.
 # Den dabei erzeugten Ordner _freeze immer mit hochladen.
